@@ -5,39 +5,39 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, X-CSRF-Token');
 
-// OPTIONS sörovini qaytariş
+// Answer OPTIONS requests
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
 }
 
-// Faqat POST sörovlarini qabul qiliş
+// Accept POST requests only
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['error' => 'Faqat POST sörov qabul qilinadi']);
+    echo json_encode(['error' => 'Only POST requests are accepted']);
     exit();
 }
 
 try {
-    // POST ma'lumotlarini oliş
+    // Read the POST body
     $input = file_get_contents('php://input');
     $data = json_decode($input, true);
     
     if (!$data) {
-        throw new Exception('Notöğri JSON format');
+        throw new Exception('Invalid JSON format');
     }
     
-    // CSRF token tekşiriş
+    // Check the CSRF token
     $providedToken = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     $expectedToken = hash('sha256', 'iqbolshoh_academy_2025_' . date('Y-m-d'));
     
     if (!hash_equals($expectedToken, $providedToken)) {
         http_response_code(403);
-        echo json_encode(['error' => 'Xavfsizlik xatosi: Notöğri token']);
+        echo json_encode(['error' => 'Security error: invalid token']);
         exit();
     }
     
-    // students.json faylini öqiş
+    // Read students.json
     $studentsFile = __DIR__ . '/students.json';
     $students = [];
     
@@ -51,7 +51,7 @@ try {
         }
     }
     
-    // Yangi talaba ma'lumotlarini qöşiş
+    // Build the new student's record
     $newStudent = [
         'id' => (string)time() . rand(1000, 9999),
         'personalInfo' => [
@@ -78,27 +78,27 @@ try {
         'userAgent' => $_SERVER['HTTP_USER_AGENT'] ?? 'unknown',
     ];
     
-    // Yangi talabani röyxatga qöşiş
+    // Append the new student to the list
     $students[] = $newStudent;
     
-    // Faylga saqlaş
+    // Save to the file
     $result = file_put_contents($studentsFile, json_encode($students, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     
     if ($result === false) {
-        throw new Exception('Faylga yozişda xatolik');
+        throw new Exception('Failed to write the file');
     }
     
-    // Muvaffaqiyatli javob
+    // Success response
     echo json_encode([
         'success' => true,
-        'message' => 'Ma\'lumotlar muvaffaqiyatli saqlandi',
+        'message' => 'Data saved successfully',
         'studentId' => $newStudent['id']
     ]);
     
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode([
-        'error' => 'Xatolik: ' . $e->getMessage()
+        'error' => 'Error: ' . $e->getMessage()
     ]);
 }
 ?>

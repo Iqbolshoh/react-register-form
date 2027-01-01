@@ -5,35 +5,35 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, X-CSRF-Token');
 
-// OPTIONS sörovini qaytariş
+// Answer OPTIONS requests
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
 }
 
-// Faqat POST sörovlarini qabul qiliş
+// Accept POST requests only
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['error' => 'Faqat POST sörov qabul qilinadi']);
+    echo json_encode(['error' => 'Only POST requests are accepted']);
     exit();
 }
 
 try {
-    // POST ma'lumotlarini oliş
+    // Read the POST body
     $input = file_get_contents('php://input');
     $data = json_decode($input, true);
     
     if (!$data || !isset($data['studentId'])) {
-        throw new Exception('Student ID körsatilmagan');
+        throw new Exception('Student ID is missing');
     }
     
-    // CSRF token tekşiriş
+    // Check the CSRF token
     $providedToken = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     $expectedToken = hash('sha256', 'iqbolshoh_academy_2025_' . date('Y-m-d'));
     
     if (!hash_equals($expectedToken, $providedToken)) {
         http_response_code(403);
-        echo json_encode(['error' => 'Xavfsizlik xatosi: Notöğri token']);
+        echo json_encode(['error' => 'Security error: invalid token']);
         exit();
     }
     
@@ -41,7 +41,7 @@ try {
     $studentsFile = __DIR__ . '/students.json';
     $students = [];
     
-    // Mavjud ma'lumotlarni öqiş
+    // Read the existing data
     if (file_exists($studentsFile)) {
         $fileContent = file_get_contents($studentsFile);
         if ($fileContent) {
@@ -52,36 +52,36 @@ try {
         }
     }
     
-    // Talabani topiş va öçiriş
+    // Find and remove the student
     $found = false;
     $students = array_filter($students, function($student) use ($studentId, &$found) {
         if ($student['id'] === $studentId) {
             $found = true;
-            return false; // Öçiriş
+            return false; // Remove
         }
-        return true; // Saqlaş
+        return true; // Keep
     });
     
     if (!$found) {
-        throw new Exception('Talaba topilmadi');
+        throw new Exception('Student not found');
     }
     
-    // Faylga saqlaş (array_values işlatib indekslarni qayta tartibga soliş)
+    // Save to the file (array_values re-indexes the array)
     $result = file_put_contents($studentsFile, json_encode(array_values($students), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     
     if ($result === false) {
-        throw new Exception('Faylga yozişda xatolik');
+        throw new Exception('Failed to write the file');
     }
     
     echo json_encode([
         'success' => true,
-        'message' => 'Talaba ma\'lumotlari öçirildi'
+        'message' => 'Student data deleted'
     ]);
     
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode([
-        'error' => 'Xatolik: ' . $e->getMessage()
+        'error' => 'Error: ' . $e->getMessage()
     ]);
 }
 ?>

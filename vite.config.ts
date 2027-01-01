@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
-    // PHP fayllar uchun proxy sozlamalari
+    // Proxy settings for the PHP files
     proxy: {
       '/save-student.php': {
         target: 'http://localhost:3000',
