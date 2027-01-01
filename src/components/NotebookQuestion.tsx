@@ -11,7 +11,7 @@ export default function NotebookQuestion({ value, onChange }: NotebookQuestionPr
     <div className="space-y-4">
       <label className="block text-lg font-semibold text-gray-800 flex items-center gap-2">
         <Laptop className="w-5 h-5 text-indigo-600" />
-        Shaxsiy notebook (kompyuter) bormi?
+        Şaxsiy notebook (kompyuter) bormi?
         <span className="text-rose-500 text-xl">*</span>
       </label>
       
@@ -41,7 +41,7 @@ export default function NotebookQuestion({ value, onChange }: NotebookQuestionPr
               Ha, bor
             </h4>
             <p className="text-sm text-gray-600 mt-1">
-              Shaxsiy kompyuterim mavjud
+              Şaxsiy kompyuterim mavjud
             </p>
           </div>
           
@@ -74,10 +74,10 @@ export default function NotebookQuestion({ value, onChange }: NotebookQuestionPr
           
           <div>
             <h4 className={`font-semibold text-lg ${value === 'no' ? 'text-red-600' : 'text-gray-700'}`}>
-              Yo'q, yo'q
+              Yöq, yöq
             </h4>
             <p className="text-sm text-gray-600 mt-1">
-              Shaxsiy kompyuterim yo'q
+              Şaxsiy kompyuterim yöq
             </p>
           </div>
           

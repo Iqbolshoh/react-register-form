@@ -45,7 +45,7 @@ export default function AdminDashboard() {
       const data = await getStoredStudents();
       setStudents(data);
     } catch (error) {
-      console.error('Ma\'lumotlarni yuklashda xatolik:', error);
+      console.error('Ma\'lumotlarni yuklaşda xatolik:', error);
     } finally {
       setIsLoading(false);
     }
@@ -176,7 +176,7 @@ export default function AdminDashboard() {
 
   const handleDeleteStudent = async (studentId: string) => {
     const student = students.find(s => s.id === studentId);
-    if (student && window.confirm(`${student.personalInfo.firstName} ${student.personalInfo.lastName} ma'lumotlarini o'chirmoqchimisiz?`)) {
+    if (student && window.confirm(`${student.personalInfo.firstName} ${student.personalInfo.lastName} ma'lumotlarini öçirmoqçimisiz?`)) {
       await deleteStudentData(studentId);
       await loadStudents();
     }
@@ -189,7 +189,7 @@ export default function AdminDashboard() {
       setCopiedStudentId(student.id);
       setTimeout(() => setCopiedStudentId(null), 2000);
     } catch (error) {
-      console.error('Copy qilishda xatolik:', error);
+      console.error('Copy qilişda xatolik:', error);
       // Fallback method
       const textArea = document.createElement('textarea');
       textArea.value = fullName;
@@ -205,7 +205,7 @@ export default function AdminDashboard() {
   // Helper functions
   const getCourseName = (value: string) => {
     const courses = {
-      'cpp': 'C++ Dasturlash',
+      'cpp': 'C++ Dasturlaş',
       'frontend': 'Frontend',
       'backend': 'Backend',
     };
@@ -219,16 +219,16 @@ export default function AdminDashboard() {
       'axborot-tizimlari-texnologiyalari': 'AT texnologiyalari',
       'dasturiy-injiniring': 'Dasturiy injiniring',
       'amaliy-matematika': 'Amaliy matematika',
-      'other': 'Boshqa',
+      'other': 'Boşqa',
     };
     return directions[value as keyof typeof directions] || value;
   };
 
   const getSkillLevelName = (value: string) => {
     const levels = {
-      'beginner': 'Boshlang\'ich',
+      'beginner': 'Boşlanğiç',
       'basic': 'Asosiy',
-      'intermediate': 'O\'rta',
+      'intermediate': 'Örta',
       'advanced': 'Yuqori',
     };
     return levels[value as keyof typeof levels] || value;
@@ -291,7 +291,7 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between">
             <div>
               <div className="text-3xl font-bold">{stats.avgScore}%</div>
-              <div className="text-green-100">O'rtacha ball</div>
+              <div className="text-green-100">Örtaça ball</div>
             </div>
             <TrendingUp className="w-8 h-8 text-green-200" />
           </div>
@@ -340,7 +340,7 @@ export default function AdminDashboard() {
                   onClick={clearAllFilters}
                   className="px-4 py-2 text-gray-600 hover:text-gray-800 font-medium transition-colors duration-200"
                 >
-                  Filtrlarni tozalash
+                  Filtrlarni tozalaş
                 </button>
               )}
               
@@ -349,7 +349,7 @@ export default function AdminDashboard() {
                 className="flex items-center gap-2 px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-lg font-medium transition-all duration-300"
               >
                 <Filter className="w-4 h-4" />
-                {showFilters ? 'Yashirish' : 'Ko\'rsatish'}
+                {showFilters ? 'Yaşiriş' : 'Körsatiş'}
                 <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showFilters ? 'rotate-180' : ''}`} />
               </button>
             </div>
@@ -362,7 +362,7 @@ export default function AdminDashboard() {
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
             <input
               type="text"
-              placeholder="Ism, familiya, telefon bo'yicha qidirish..."
+              placeholder="Ism, familiya, telefon böyiça qidiriş..."
               value={filters.search}
               onChange={(e) => handleFilterChange('search', e.target.value)}
               className="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 focus:outline-none transition-all duration-300"
@@ -382,8 +382,8 @@ export default function AdminDashboard() {
                   onChange={(e) => handleFilterChange('course', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none transition-all duration-200"
                 >
-                  <option value="">Barcha kurslar</option>
-                  <option value="cpp">C++ Dasturlash</option>
+                  <option value="">Barça kurslar</option>
+                  <option value="cpp">C++ Dasturlaş</option>
                   <option value="frontend">Frontend</option>
                   <option value="backend">Backend</option>
                 </select>
@@ -391,34 +391,34 @@ export default function AdminDashboard() {
 
               {/* Direction Filter */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Yo'nalish</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Yönaliş</label>
                 <select
                   value={filters.direction}
                   onChange={(e) => handleFilterChange('direction', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none transition-all duration-200"
                 >
-                  <option value="">Barcha yo'nalishlar</option>
+                  <option value="">Barça yönalişlar</option>
                   <option value="axborot-xavfsizligi">Axborot xavfsizligi</option>
                   <option value="suniy-intellekt">Sun'iy intellekt</option>
                   <option value="axborot-tizimlari-texnologiyalari">AT texnologiyalari</option>
                   <option value="dasturiy-injiniring">Dasturiy injiniring</option>
                   <option value="amaliy-matematika">Amaliy matematika</option>
-                  <option value="other">Boshqa</option>
+                  <option value="other">Boşqa</option>
                 </select>
               </div>
 
               {/* Programming Level Filter */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Dasturlash darajasi</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Dasturlaş darajasi</label>
                 <select
                   value={filters.programmingLevel}
                   onChange={(e) => handleFilterChange('programmingLevel', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none transition-all duration-200"
                 >
-                  <option value="">Barcha darajalar</option>
-                  <option value="beginner">Boshlang'ich</option>
+                  <option value="">Barça darajalar</option>
+                  <option value="beginner">Boşlanğiç</option>
                   <option value="basic">Asosiy</option>
-                  <option value="intermediate">O'rta</option>
+                  <option value="intermediate">Örta</option>
                   <option value="advanced">Yuqori</option>
                 </select>
               </div>
@@ -431,10 +431,10 @@ export default function AdminDashboard() {
                   onChange={(e) => handleFilterChange('languageLevel', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none transition-all duration-200"
                 >
-                  <option value="">Barcha darajalar</option>
-                  <option value="beginner">Boshlang'ich</option>
+                  <option value="">Barça darajalar</option>
+                  <option value="beginner">Boşlanğiç</option>
                   <option value="basic">Asosiy</option>
-                  <option value="intermediate">O'rta</option>
+                  <option value="intermediate">Örta</option>
                   <option value="advanced">Yuqori</option>
                 </select>
               </div>
@@ -449,35 +449,35 @@ export default function AdminDashboard() {
                 >
                   <option value="">Hammasi</option>
                   <option value="yes">Bor</option>
-                  <option value="no">Yo'q</option>
+                  <option value="no">Yöq</option>
                 </select>
               </div>
 
               {/* Score Range Filter */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Ball oralig'i</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Ball oraliği</label>
                 <select
                   value={filters.scoreRange}
                   onChange={(e) => handleFilterChange('scoreRange', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none transition-all duration-200"
                 >
-                  <option value="">Barcha ballar</option>
+                  <option value="">Barça ballar</option>
                   <option value="excellent">A'lo (80%+)</option>
-                  <option value="good">Yaxshi (60-79%)</option>
-                  <option value="average">O'rta (40-59%)</option>
+                  <option value="good">Yaxşi (60-79%)</option>
+                  <option value="average">Örta (40-59%)</option>
                   <option value="poor">Past (40% dan kam)</option>
                 </select>
               </div>
 
               {/* Age Range Filter */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Yosh oralig'i</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Yoş oraliği</label>
                 <select
                   value={filters.ageRange}
                   onChange={(e) => handleFilterChange('ageRange', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none transition-all duration-200"
                 >
-                  <option value="">Barcha yoshlar</option>
+                  <option value="">Barça yoşlar</option>
                   <option value="young">20 va undan kam</option>
                   <option value="middle">21-25</option>
                   <option value="mature">25 dan yuqori</option>
@@ -486,16 +486,16 @@ export default function AdminDashboard() {
 
               {/* Date Range Filter */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Sana oralig'i</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Sana oraliği</label>
                 <select
                   value={filters.dateRange}
                   onChange={(e) => handleFilterChange('dateRange', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none transition-all duration-200"
                 >
-                  <option value="">Barcha sanalar</option>
+                  <option value="">Barça sanalar</option>
                   <option value="today">Bugun</option>
-                  <option value="week">So'nggi hafta</option>
-                  <option value="month">So'nggi oy</option>
+                  <option value="week">Sönggi hafta</option>
+                  <option value="month">Sönggi oy</option>
                 </select>
               </div>
             </div>
@@ -506,14 +506,14 @@ export default function AdminDashboard() {
         <div className="p-6 bg-gray-50">
           <div className="flex flex-wrap gap-3 justify-between items-center">
             <div className="text-sm text-gray-600">
-              {filteredStudents.length} ta talaba ko'rsatilmoqda ({students.length} dan)
+              {filteredStudents.length} ta talaba körsatilmoqda ({students.length} dan)
             </div>
             
             <div className="flex gap-3">
               <button
                 onClick={loadStudents}
                 className="p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl"
-                title="Ma'lumotlarni yangilash"
+                title="Ma'lumotlarni yangilaş"
               >
                 <RefreshCw className="w-4 h-4" />
               </button>
@@ -524,7 +524,7 @@ export default function AdminDashboard() {
                 disabled={students.length === 0}
               >
                 <Download className="w-4 h-4" />
-                Yuklab olish
+                Yuklab oliş
               </button>
             </div>
           </div>
@@ -542,12 +542,12 @@ export default function AdminDashboard() {
           <div className="text-center py-12">
             <Users className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-600 mb-2">
-              {activeFiltersCount > 0 ? 'Filter bo\'yicha natija topilmadi' : 'Ma\'lumotlar topilmadi'}
+              {activeFiltersCount > 0 ? 'Filter böyiça natija topilmadi' : 'Ma\'lumotlar topilmadi'}
             </h3>
             <p className="text-gray-500">
               {activeFiltersCount > 0 
-                ? 'Filter shartlarini o\'zgartirib ko\'ring'
-                : 'Talabalar ro\'yxatdan o\'tgandan so\'ng ma\'lumotlar bu yerda ko\'rinadi'
+                ? 'Filter şartlarini özgartirib köring'
+                : 'Talabalar röyxatdan ötgandan söng ma\'lumotlar bu yerda körinadi'
               }
             </p>
           </div>
@@ -576,7 +576,7 @@ export default function AdminDashboard() {
                       </div>
                       
                       <div className={`px-4 py-2 rounded-xl border-2 font-bold text-lg ${getScoreColor(student.testResult.percentage)}`}>
-                        {student.testResult.percentage > 0 ? `${student.testResult.percentage}%` : 'Ro\'yxatdan o\'tgan'}
+                        {student.testResult.percentage > 0 ? `${student.testResult.percentage}%` : 'Röyxatdan ötgan'}
                       </div>
                     </div>
 
@@ -609,7 +609,7 @@ export default function AdminDashboard() {
                       <div className="bg-orange-50 rounded-lg p-3 border border-orange-100">
                         <div className="flex items-center gap-2 mb-1">
                           <Code className="w-3 h-3 text-orange-600" />
-                          <span className="font-semibold text-orange-700">Dasturlash</span>
+                          <span className="font-semibold text-orange-700">Dasturlaş</span>
                         </div>
                         <span className="text-gray-700">{getSkillLevelName(student.personalInfo.programmingLevel)}</span>
                       </div>
@@ -619,7 +619,7 @@ export default function AdminDashboard() {
                           <Laptop className="w-3 h-3 text-cyan-600" />
                           <span className="font-semibold text-cyan-700">Notebook</span>
                         </div>
-                        <span className="text-gray-700">{student.personalInfo.hasNotebook === 'yes' ? 'Bor' : 'Yo\'q'}</span>
+                        <span className="text-gray-700">{student.personalInfo.hasNotebook === 'yes' ? 'Bor' : 'Yöq'}</span>
                       </div>
 
                       <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
@@ -649,7 +649,7 @@ export default function AdminDashboard() {
                         ) : (
                           <>
                             <Copy className="w-4 h-4" />
-                            F.I.Sh copy
+                            F.I.Ş copy
                           </>
                         )}
                       </button>
@@ -667,7 +667,7 @@ export default function AdminDashboard() {
                         className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl"
                       >
                         <Trash2 className="w-4 h-4" />
-                        O'chirish
+                        Öçiriş
                       </button>
                     </div>
                   </div>
@@ -707,7 +707,7 @@ export default function AdminDashboard() {
                 <div className="bg-blue-50 rounded-2xl p-6 border border-blue-200">
                   <h3 className="text-xl font-bold text-blue-800 mb-4 flex items-center gap-2">
                     <Users className="w-5 h-5" />
-                    Shaxsiy ma'lumotlar
+                    Şaxsiy ma'lumotlar
                   </h3>
                   <div className="space-y-3 text-gray-700">
                     <div className="flex justify-between">
@@ -723,7 +723,7 @@ export default function AdminDashboard() {
                       <span>{selectedStudent.personalInfo.fatherName}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-semibold">Yosh:</span>
+                      <span className="font-semibold">Yoş:</span>
                       <span>{selectedStudent.personalInfo.age}</span>
                     </div>
                     <div className="flex justify-between">
@@ -745,11 +745,11 @@ export default function AdminDashboard() {
                       <span>{selectedStudent.personalInfo.currentCourse}-kurs</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-semibold">Yo'nalish:</span>
+                      <span className="font-semibold">Yönaliş:</span>
                       <span>{getDirectionName(selectedStudent.personalInfo.direction)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-semibold">Dasturlash:</span>
+                      <span className="font-semibold">Dasturlaş:</span>
                       <span>{getSkillLevelName(selectedStudent.personalInfo.programmingLevel)}</span>
                     </div>
                     <div className="flex justify-between">
@@ -762,7 +762,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="flex justify-between">
                       <span className="font-semibold">Notebook:</span>
-                      <span>{selectedStudent.personalInfo.hasNotebook === 'yes' ? 'Bor' : 'Yo\'q'}</span>
+                      <span>{selectedStudent.personalInfo.hasNotebook === 'yes' ? 'Bor' : 'Yöq'}</span>
                     </div>
                   </div>
                 </div>
@@ -771,13 +771,13 @@ export default function AdminDashboard() {
                 <div className="bg-green-50 rounded-2xl p-6 border-2 border-green-200 lg:col-span-2">
                   <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                     <User className="w-5 h-5 text-green-600" />
-                    Ro'yxatdan o'tish ma'lumotlari
+                    Röyxatdan ötiş ma'lumotlari
                   </h3>
                   <div className="text-center">
                     <div className="text-4xl font-bold text-green-600">✓</div>
-                    <div className="text-lg font-semibold mt-2">Muvaffaqiyatli ro'yxatdan o'tgan</div>
+                    <div className="text-lg font-semibold mt-2">Muvaffaqiyatli röyxatdan ötgan</div>
                     <div className="text-sm opacity-75 mt-2">
-                      Ro'yxatdan o'tgan: {new Date(selectedStudent.submittedAt).toLocaleString('uz-UZ')}
+                      Röyxatdan ötgan: {new Date(selectedStudent.submittedAt).toLocaleString('uz-UZ')}
                     </div>
                   </div>
                 </div>
@@ -790,7 +790,7 @@ export default function AdminDashboard() {
                   </h3>
                   <div className="text-gray-700">
                     <div>
-                      <span className="font-semibold">Ro'yxatdan o'tgan:</span>
+                      <span className="font-semibold">Röyxatdan ötgan:</span>
                       <div className="text-sm text-gray-600 mt-1">
                         {new Date(selectedStudent.submittedAt).toLocaleString('uz-UZ')}
                       </div>
@@ -807,14 +807,14 @@ export default function AdminDashboard() {
                 className="px-6 py-3 bg-red-500 hover:bg-red-600 text-white rounded-xl font-medium transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl"
               >
                 <Trash2 className="w-4 h-4" />
-                Bu talabani o'chirish
+                Bu talabani öçiriş
               </button>
               
               <button
                 onClick={() => setSelectedStudent(null)}
                 className="px-6 py-3 bg-gray-500 hover:bg-gray-600 text-white rounded-xl font-medium transition-all duration-300"
               >
-                Yopish
+                Yopiş
               </button>
             </div>
           </div>

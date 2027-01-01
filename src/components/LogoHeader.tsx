@@ -36,7 +36,7 @@ export default function LogoHeader() {
       {/* University Information */}
       <div className="text-center space-y-4 max-w-4xl mx-auto px-4">
         <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent leading-tight">
-          Sharof Rashidov nomidagi Samarqand davlat universiteti IT-Markazi
+          Şarof Raşidov nomidagi Samarqand davlat universiteti IT-Markazi
         </h1>
       </div>
     </div>

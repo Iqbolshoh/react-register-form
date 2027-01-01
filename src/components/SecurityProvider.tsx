@@ -117,16 +117,16 @@ export default function SecurityProvider({ children }: SecurityProviderProps) {
             <span className="text-white text-2xl">⚠️</span>
           </div>
           <h2 className="text-2xl font-bold text-red-600 mb-4">
-            Xavfsizlik cheklovi
+            Xavfsizlik çeklovi
           </h2>
           <p className="text-gray-700 mb-6">
-            Juda ko'p so'rov yuborildi. Iltimos, bir daqiqa kuting va qaytadan urinib ko'ring.
+            Juda köp sörov yuborildi. Iltimos, bir daqiqa kuting va qaytadan urinib köring.
           </p>
           <button
             onClick={() => window.location.reload()}
             className="px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl font-semibold hover:from-blue-600 hover:to-indigo-700 transition-all duration-300"
           >
-            Sahifani yangilash
+            Sahifani yangilaş
           </button>
         </div>
       </div>

@@ -22,8 +22,8 @@ interface SkillLevelSelectProps {
 const skillLevels: SkillLevel[] = [
   {
     value: 'beginner',
-    label: 'Boshlang\'ich',
-    description: 'Hech qanday bilim yo\'q',
+    label: 'Boşlanğiç',
+    description: 'Heç qanday bilim yöq',
     color: 'text-red-600',
     bgColor: 'bg-red-50',
     borderColor: 'border-red-200',
@@ -32,7 +32,7 @@ const skillLevels: SkillLevel[] = [
   {
     value: 'basic',
     label: 'Asosiy',
-    description: 'Oddiy tushunchalar bor',
+    description: 'Oddiy tuşunçalar bor',
     color: 'text-orange-600',
     bgColor: 'bg-orange-50',
     borderColor: 'border-orange-200',
@@ -40,8 +40,8 @@ const skillLevels: SkillLevel[] = [
   },
   {
     value: 'intermediate',
-    label: 'O\'rta',
-    description: 'Yaxshi bilim va tajriba',
+    label: 'Örta',
+    description: 'Yaxşi bilim va tajriba',
     color: 'text-blue-600',
     bgColor: 'bg-blue-50',
     borderColor: 'border-blue-200',
