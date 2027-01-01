@@ -45,7 +45,7 @@ export default function AdminDashboard() {
       const data = await getStoredStudents();
       setStudents(data);
     } catch (error) {
-      console.error('Ma\'lumotlarni yuklaşda xatolik:', error);
+      console.error('Failed to load the data:', error);
     } finally {
       setIsLoading(false);
     }
@@ -189,7 +189,7 @@ export default function AdminDashboard() {
       setCopiedStudentId(student.id);
       setTimeout(() => setCopiedStudentId(null), 2000);
     } catch (error) {
-      console.error('Copy qilişda xatolik:', error);
+      console.error('Failed to copy:', error);
       // Fallback method
       const textArea = document.createElement('textarea');
       textArea.value = fullName;

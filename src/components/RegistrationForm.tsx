@@ -50,9 +50,9 @@ export default function RegistrationForm() {
     setIsSubmitting(true);
     
     try {
-      // Ma'lumotlarni saqlaş (test natijalari bölmagan holda)
+      // Save the data (there is no test, so the result stays empty)
       await saveStudentData(formData, {
-        percentage: 0, // Test bölmagani uçun 0
+        percentage: 0, // 0 because there is no test
         score: 0,
         totalQuestions: 0,
         completedAt: new Date().toISOString(),
@@ -60,7 +60,7 @@ export default function RegistrationForm() {
       
       setIsSubmitted(true);
     } catch (error) {
-      console.error('Ma\'lumotlarni saqlaşda xatolik:', error);
+      console.error('Failed to save the data:', error);
       alert('Ma\'lumotlarni saqlaşda xatolik yuz berdi. Iltimos, qaytadan urinib köring.');
     } finally {
       setIsSubmitting(false);
