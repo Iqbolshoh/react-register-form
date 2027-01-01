@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Eye, EyeOff, LogOut, Home, Shield, UserCheck } from 'lucide-react';
 import AdminDashboard from '../components/AdminDashboard';
+import { adminLogin, adminLogout, isAdminAuthenticated } from '../utils/storage';
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -13,34 +14,12 @@ export default function AdminPage() {
   const [authChecked, setAuthChecked] = useState(false);
   const navigate = useNavigate();
 
-  // Check authentication on component mount
+  // Ask the server whether this session is already signed in
   useEffect(() => {
-    const checkAuth = () => {
-      try {
-        const authData = sessionStorage.getItem('admin_auth_iqbolshoh');
-        const authTime = sessionStorage.getItem('admin_auth_time');
-        
-        if (authData && authTime) {
-          const loginTime = parseInt(authTime);
-          const currentTime = Date.now();
-          const sessionDuration = 2 * 60 * 60 * 1000; // 2 hours
-          
-          if (currentTime - loginTime < sessionDuration && authData === 'authenticated_iqbolshoh_2025') {
-            setIsAuthenticated(true);
-          } else {
-            // Session expired
-            sessionStorage.removeItem('admin_auth_iqbolshoh');
-            sessionStorage.removeItem('admin_auth_time');
-          }
-        }
-      } catch (error) {
-        console.error('Auth check error:', error);
-      } finally {
-        setAuthChecked(true);
-      }
-    };
-
-    checkAuth();
+    isAdminAuthenticated()
+      .then(setIsAuthenticated)
+      .catch((error) => console.error('Auth check error:', error))
+      .finally(() => setAuthChecked(true));
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -48,37 +27,29 @@ export default function AdminPage() {
     setIsLoading(true);
     setError('');
 
-    // Security delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    // Enhanced security check
-    const validCredentials = [
-      { user: 'iqbolshoh', pass: '$qbo|8hoh' },
-      { user: 'admin', pass: 'admin2025!' },
-    ];
-
-    const isValid = validCredentials.some(cred => 
-      cred.user === username && cred.pass === password
-    );
-
-    if (isValid) {
-      const currentTime = Date.now();
-      sessionStorage.setItem('admin_auth_iqbolshoh', 'authenticated_iqbolshoh_2025');
-      sessionStorage.setItem('admin_auth_time', currentTime.toString());
+    try {
+      await adminLogin(username.trim(), password);
       setIsAuthenticated(true);
-      setError('');
-    } else {
-      setError('Notöğri login yoki parol. Iltimos, qaytadan urinib köring.');
-      // Clear form on error
+    } catch (err) {
+      const message = err instanceof Error ? err.message : '';
+      setError(
+        message === 'Admin login is not configured'
+          ? 'Admin login sozlanmagan: config.php faylini yarating.'
+          : 'Notöğri login yoki parol. Iltimos, qaytadan urinib köring.'
+      );
+      // Clear the password on error
       setPassword('');
+    } finally {
+      setIsLoading(false);
     }
-    
-    setIsLoading(false);
   };
 
-  const handleLogout = () => {
-    sessionStorage.removeItem('admin_auth_iqbolshoh');
-    sessionStorage.removeItem('admin_auth_time');
+  const handleLogout = async () => {
+    try {
+      await adminLogout();
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
     setIsAuthenticated(false);
     setUsername('');
     setPassword('');

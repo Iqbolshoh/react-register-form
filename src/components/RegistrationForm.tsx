@@ -51,7 +51,10 @@ export default function RegistrationForm() {
     
     try {
       // Save the data (there is no test, so the result stays empty)
-      await saveStudentData(formData, {
+      const cleanData = Object.fromEntries(
+        Object.entries(formData).map(([key, value]) => [key, value.trim()])
+      ) as unknown as FormData;
+      await saveStudentData(cleanData, {
         percentage: 0, // 0 because there is no test
         score: 0,
         totalQuestions: 0,
@@ -73,8 +76,7 @@ export default function RegistrationForm() {
       .replace(/[<>]/g, '') // Remove potential HTML tags
       .replace(/javascript:/gi, '') // Remove javascript: protocol
       .replace(/on\w+=/gi, '') // Remove event handlers
-      .trim()
-      .slice(0, 100); // Limit length
+      .slice(0, 100); // Limit length (trimmed on submit, so spaces can be typed)
   };
 
   const handleSecureInputChange = (field: keyof FormData, value: string) => {
@@ -82,7 +84,8 @@ export default function RegistrationForm() {
     handleInputChange(field, sanitizedValue);
   };
 
-  const isFormValid = Object.values(formData).every(value => value.trim() !== '');
+  const isPhoneComplete = formData.phone.replace(/\D/g, '').length === 12;
+  const isFormValid = Object.values(formData).every(value => value.trim() !== '') && isPhoneComplete;
   const userFullName = `${formData.firstName} ${formData.lastName}`.trim();
 
   const resetForm = () => {
