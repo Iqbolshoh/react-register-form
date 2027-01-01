@@ -28,8 +28,9 @@ A student registration app for a university IT centre's programming courses. Stu
 - 📊 **Skill levels**: programming and English level as four clickable cards (beginner → advanced).
 - 💻 **Laptop question**: a big yes/no choice, needed for the lessons.
 - 📚 **Course cards**: C++ basics, Frontend and Backend, each with duration, monthly price, level and topics.
-- ✅ **Success screen** with the student's name and a "register again" button; the submit button stays disabled until every field is filled.
-- 💾 **PHP JSON backend**: `save-student.php` appends to `students.json`, `delete-student.php` removes an entry, both behind a daily CSRF token.
+- ✅ **Success screen** with the student's name and a "register again" button. It only shows after the server saved the data; the submit button stays disabled until every field is filled and the phone number is complete.
+- 💾 **PHP JSON backend**: validates every field, stores the list in `storage/students.json` outside the web root and locks the file while writing.
+- 🔐 **Server-side admin login**: username and password hash live in `config.php`, the session is an HttpOnly cookie, and every POST needs a per-session CSRF token.
 - 🛠️ **Admin panel** at `/admin`: stats cards, search by name or phone, 8 filters (course, direction, levels, laptop, score, age, date), a detail modal, "copy full name", delete, auto-refresh every 30 s and a JSON export.
 - 📱 **Responsive** layout from 390 px phones to wide desktops.
 
@@ -66,16 +67,16 @@ A student registration app for a university IT centre's programming courses. Stu
 ## 🧭 How It Works
 
 1. 📝 The student opens `/`, fills in every section and picks a course.
-2. 🔑 On submit the app asks `get-csrf-token.php` for today's token and posts the form to `save-student.php`.
-3. 💾 PHP escapes the values, adds an id, date, IP and user agent, and appends the entry to `public/students.json`.
-4. 🛠️ The admin opens `/admin`, signs in and sees every registration, with search, filters, details, delete and a JSON export.
+2. 🔑 On submit the app gets the session's CSRF token from `get-csrf-token.php` and posts the form to `save-student.php`.
+3. 💾 PHP checks the fields (age 10–100, a 12-digit phone), adds an id, date, IP and user agent, and appends the entry to `storage/students.json`. If saving fails, the student sees an error and can try again.
+4. 🛠️ The admin opens `/admin` and signs in through `admin-login.php`. Only a signed-in session can read (`get-students.php`) or delete (`delete-student.php`) registrations.
 
 ## 🚀 Getting Started
 
 ### Requirements
 
 - Node.js **18+** and npm
-- PHP **8+** (only for saving and deleting registrations)
+- PHP **8.1+** for the JSON API
 
 ### 1️⃣ Clone and install
 
@@ -85,9 +86,18 @@ cd react-register-form
 npm ci
 ```
 
-### 2️⃣ Run in development
+### 2️⃣ Set the admin login
 
-The Vite dev server forwards `save-student.php` and `delete-student.php` to `localhost:3000`, so start PHP there first:
+```bash
+cp config.example.php config.php
+php -r "echo password_hash('your-password', PASSWORD_DEFAULT), PHP_EOL;"
+```
+
+Put the printed hash into `admin_password_hash` in `config.php`. The file is git-ignored. You can also use the `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` and `STUDENTS_FILE` environment variables instead.
+
+### 3️⃣ Run in development
+
+Both `npm run dev` and `npm run preview` forward every `*.php` request to `localhost:3000` (change it with `PHP_SERVER=http://host:port`), so start PHP there first:
 
 ```bash
 php -S localhost:3000 -t public   # terminal 1
@@ -96,25 +106,27 @@ npm run dev                       # terminal 2
 
 Open <http://localhost:5173> for the form and <http://localhost:5173/admin> for the admin panel.
 
-### 3️⃣ Build for production
+### 4️⃣ Build for production
 
 ```bash
 npm run build
 ```
 
-Upload `dist/` to a host with PHP, and make `students.json` writable by the web server. Route unknown paths to `index.html` so `/admin` works.
+Make `dist/` the web root of a host with PHP, and put `config.php` and a `storage/` folder writable by the web server one level above it, as in the repo. Route unknown paths to `index.html` so `/admin` works.
 
-> ⚠️ The admin login is checked in the browser (`src/pages/AdminPage.tsx`). Change it before you deploy.
+> 💡 Older versions kept the data in `public/students.json`. Move that file to `storage/students.json` when you update.
 
 ## 🗂 Structure
 
 ```
 react-register-form/
 ├── public/
-│   ├── save-student.php       # Appends a registration to students.json
-│   ├── delete-student.php     # Removes a registration by id
-│   ├── get-csrf-token.php     # Daily CSRF token
-│   ├── students.json          # Data file (starts as [])
+│   ├── api-bootstrap.php      # Session, CSRF, config and file-locking helpers
+│   ├── save-student.php       # Validates and saves a registration
+│   ├── get-students.php       # Lists registrations (admin only)
+│   ├── delete-student.php     # Removes a registration (admin only)
+│   ├── admin-login.php        # Admin sign-in / admin-session.php / admin-logout.php
+│   ├── get-csrf-token.php     # Per-session CSRF token
 │   └── iqbolshoh.svg, it.jpg  # Logos
 ├── src/
 │   ├── components/
@@ -128,12 +140,14 @@ react-register-form/
 │   │   ├── LogoHeader.tsx         # Logos and university title
 │   │   └── SecurityProvider.tsx   # Right-click/devtools key blocking
 │   ├── pages/AdminPage.tsx        # Admin login + layout
-│   ├── utils/storage.ts           # Calls to the PHP API
+│   ├── utils/storage.ts           # Calls to the PHP API (students + admin session)
 │   ├── App.tsx                    # Routes: / and /admin
 │   └── main.tsx
+├── storage/                       # students.json lives here (git-ignored)
+├── config.example.php             # Copy to config.php: admin login and data path
 ├── screenshots/                   # Images used in this README
 ├── tailwind.config.js             # Custom animations and shadows
-└── vite.config.ts                 # Dev proxy for the PHP files
+└── vite.config.ts                 # Dev/preview proxy for the PHP files
 ```
 
 ## 🛠 Tech Stack
@@ -145,7 +159,7 @@ react-register-form/
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 
 - **Frontend:** React 18, TypeScript, React Router 7, Tailwind CSS 3, Lucide icons, Vite 5
-- **Backend:** plain PHP scripts with a JSON file as storage
+- **Backend:** plain PHP 8.1 scripts, sessions and a locked JSON file as storage
 
 ## 🤝 Contributing
 
