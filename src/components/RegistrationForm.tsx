@@ -50,9 +50,9 @@ export default function RegistrationForm() {
     setIsSubmitting(true);
     
     try {
-      // Ma'lumotlarni saqlash (test natijalari bo'lmagan holda)
+      // Ma'lumotlarni saqlaş (test natijalari bölmagan holda)
       await saveStudentData(formData, {
-        percentage: 0, // Test bo'lmagani uchun 0
+        percentage: 0, // Test bölmagani uçun 0
         score: 0,
         totalQuestions: 0,
         completedAt: new Date().toISOString(),
@@ -60,8 +60,8 @@ export default function RegistrationForm() {
       
       setIsSubmitted(true);
     } catch (error) {
-      console.error('Ma\'lumotlarni saqlashda xatolik:', error);
-      alert('Ma\'lumotlarni saqlashda xatolik yuz berdi. Iltimos, qaytadan urinib ko\'ring.');
+      console.error('Ma\'lumotlarni saqlaşda xatolik:', error);
+      alert('Ma\'lumotlarni saqlaşda xatolik yuz berdi. Iltimos, qaytadan urinib köring.');
     } finally {
       setIsSubmitting(false);
     }
@@ -126,7 +126,7 @@ export default function RegistrationForm() {
                 </div>
                 
                 <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 bg-clip-text text-transparent mb-4">
-                  Muvaffaqiyatli ro'yxatdan o'tdingiz! 🎉
+                  Muvaffaqiyatli röyxatdan ötdingiz! 🎉
                 </h2>
                 
                 <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6 mb-6 border border-indigo-200">
@@ -137,7 +137,7 @@ export default function RegistrationForm() {
                     Ma'lumotlaringiz muvaffaqiyatli saqlandi! ✅
                   </p>
                   <p className="text-gray-600 mt-2">
-                    Tez orada siz bilan bog'lanamiz va kurs haqida batafsil ma'lumot beramiz.
+                    Tez orada siz bilan boğlanamiz va kurs haqida batafsil ma'lumot beramiz.
                   </p>
                 </div>
 
@@ -147,7 +147,7 @@ export default function RegistrationForm() {
                     className="px-8 py-4 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 text-white rounded-2xl font-bold text-lg hover:from-blue-600 hover:via-indigo-600 hover:to-purple-700 transition-all duration-500 transform hover:scale-105 hover:-translate-y-1 shadow-2xl hover:shadow-glow-rainbow animate-gradient-x flex items-center justify-center gap-3 mx-auto"
                   >
                     <Sparkles className="w-6 h-6 animate-bounce-gentle" />
-                    Yana ro'yxatdan o'tish
+                    Yana röyxatdan ötiş
                     <ArrowRight className="w-6 h-6" />
                   </button>
                 </div>
@@ -164,9 +164,9 @@ export default function RegistrationForm() {
                   </div>
                   <div>
                     <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 bg-clip-text text-transparent">
-                      Shaxsiy ma'lumotlar
+                      Şaxsiy ma'lumotlar
                     </h2>
-                    <p className="text-gray-600 mt-1">O'zingiz haqingizda ma'lumot bering</p>
+                    <p className="text-gray-600 mt-1">Özingiz haqingizda ma'lumot bering</p>
                   </div>
                   <Sparkles className="w-6 h-6 text-pink-500 animate-bounce ml-auto hidden sm:block" />
                 </div>
@@ -200,11 +200,11 @@ export default function RegistrationForm() {
                   />
 
                   <FormField
-                    label="Yoshi"
+                    label="Yoşi"
                     type="number"
                     value={formData.age}
                     onChange={(value) => handleSecureInputChange('age', value)}
-                    placeholder="Yoshingizni kiriting"
+                    placeholder="Yoşingizni kiriting"
                     required
                   />
 
@@ -233,7 +233,7 @@ export default function RegistrationForm() {
                     <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent">
                       Ta'lim ma'lumotlari
                     </h2>
-                    <p className="text-gray-600 mt-1">Hozirgi ta'lim holatini ko'rsating</p>
+                    <p className="text-gray-600 mt-1">Hozirgi ta'lim holatini körsating</p>
                   </div>
                   <Star className="w-6 h-6 text-teal-500 animate-spin-slow ml-auto hidden sm:block" />
                 </div>
@@ -254,7 +254,7 @@ export default function RegistrationForm() {
                   />
 
                   <SelectField
-                    label="Yo'nalish"
+                    label="Yönaliş"
                     value={formData.direction}
                     onChange={(value) => handleSecureInputChange('direction', value)}
                     options={[
@@ -263,9 +263,9 @@ export default function RegistrationForm() {
                       { value: 'axborot-tizimlari-texnologiyalari', label: 'Axborot tizimlari va texnologiyalari' },
                       { value: 'dasturiy-injiniring', label: 'Dasturiy injiniring' },
                       { value: 'amaliy-matematika', label: 'Amaliy matematika' },
-                      { value: 'other', label: 'Boshqa' },
+                      { value: 'other', label: 'Boşqa' },
                     ]}
-                    placeholder="Yo'nalishni tanlang"
+                    placeholder="Yönalişni tanlang"
                     required
                   />
                 </div>
@@ -279,7 +279,7 @@ export default function RegistrationForm() {
                   </div>
                   <div>
                     <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                      Ko'nikmalar bahosi
+                      Könikmalar bahosi
                     </h2>
                     <p className="text-gray-600 mt-1">Hozirgi bilim darajangizni baholang</p>
                   </div>
@@ -291,7 +291,7 @@ export default function RegistrationForm() {
 
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
                   <SkillLevelSelect
-                    label="Dasturlash bilish darajasi"
+                    label="Dasturlaş biliş darajasi"
                     value={formData.programmingLevel}
                     onChange={(value) => handleSecureInputChange('programmingLevel', value)}
                     icon={Code}
@@ -299,7 +299,7 @@ export default function RegistrationForm() {
                   />
 
                   <SkillLevelSelect
-                    label="Ingliz tili bilish darajasi"
+                    label="Ingliz tili biliş darajasi"
                     value={formData.languageLevel}
                     onChange={(value) => handleSecureInputChange('languageLevel', value)}
                     icon={Languages}
@@ -318,7 +318,7 @@ export default function RegistrationForm() {
                     <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
                       Texnik imkoniyatlar
                     </h2>
-                    <p className="text-gray-600 mt-1">Dars jarayoni uchun zarur ma'lumotlar</p>
+                    <p className="text-gray-600 mt-1">Dars jarayoni uçun zarur ma'lumotlar</p>
                   </div>
                   <div className="ml-auto hidden sm:block">
                     <div className="w-8 h-8 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full animate-pulse"></div>
@@ -341,7 +341,7 @@ export default function RegistrationForm() {
                     <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-orange-600 via-amber-600 to-yellow-600 bg-clip-text text-transparent">
                       Kurs tanlovi
                     </h2>
-                    <p className="text-gray-600 mt-1">O'rganmoqchi bo'lgan yo'nalishni tanlang</p>
+                    <p className="text-gray-600 mt-1">Örganmoqçi bölgan yönalişni tanlang</p>
                   </div>
                   <div className="ml-auto hidden sm:block">
                     <div className="w-8 h-8 bg-gradient-to-r from-orange-400 to-yellow-500 rounded-full animate-spin-slow"></div>
@@ -375,7 +375,7 @@ export default function RegistrationForm() {
                   ) : (
                     <>
                       <UserPlus className="w-6 h-6" />
-                      Ro'yxatdan o'tish
+                      Röyxatdan ötiş
                       <ArrowRight className="w-6 h-6" />
                     </>
                   )}
@@ -399,7 +399,7 @@ export default function RegistrationForm() {
                 <div className="flex items-center justify-center gap-3 mb-4">
                   <div className="w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full animate-pulse"></div>
                   <h3 className="text-2xl font-bold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
-                    Bog'lanish
+                    Boğlaniş
                   </h3>
                   <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full animate-pulse"></div>
                 </div>

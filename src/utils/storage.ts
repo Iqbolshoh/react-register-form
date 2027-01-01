@@ -1,17 +1,17 @@
-// Ma'lumotlarni faqat public/students.json faylga saqlash va o'qish
-// localStorage dan foydalanish to'liq olib tashlandi
+// Ma'lumotlarni faqat public/students.json faylga saqlaş va öqiş
+// localStorage dan foydalaniş töliq olib taşlandi
 
-// CSRF token olish
+// CSRF token oliş
 async function getCsrfToken(): Promise<string> {
   try {
     const response = await fetch('/get-csrf-token.php');
     if (!response.ok) {
-      throw new Error('Token olishda xatolik');
+      throw new Error('Token olişda xatolik');
     }
     const data = await response.json();
     return data.token;
   } catch (error) {
-    console.error('CSRF token olishda xatolik:', error);
+    console.error('CSRF token olişda xatolik:', error);
     // Fallback token (kunlik token)
     const today = new Date().toISOString().split('T')[0];
     return btoa(`iqbolshoh_academy_2025_${today}`);
@@ -42,7 +42,7 @@ export interface StudentData {
   submittedAt: string;
 }
 
-// public/students.json fayldan ma'lumotlarni o'qish
+// public/students.json fayldan ma'lumotlarni öqiş
 export async function getStoredStudents(): Promise<StudentData[]> {
   try {
     const response = await fetch('/students.json?' + Date.now()); // Cache busting
@@ -53,12 +53,12 @@ export async function getStoredStudents(): Promise<StudentData[]> {
     const data = await response.json();
     return Array.isArray(data) ? data : [];
   } catch (error) {
-    console.log('students.json faylini o\'qishda xatolik:', error);
+    console.log('students.json faylini öqişda xatolik:', error);
     return [];
   }
 }
 
-// Yangi talaba ma'lumotlarini saqlash
+// Yangi talaba ma'lumotlarini saqlaş
 export async function saveStudentData(personalInfo: any, testResult: any): Promise<StudentData> {
   const studentData: StudentData = {
     id: '', // PHP tomonida yaratiladi
@@ -85,10 +85,10 @@ export async function saveStudentData(personalInfo: any, testResult: any): Promi
   };
 
   try {
-    // CSRF token olish
+    // CSRF token oliş
     const csrfToken = await getCsrfToken();
     
-    // PHP API orqali saqlash
+    // PHP API orqali saqlaş
     const response = await fetch('/save-student.php', {
       method: 'POST',
       headers: {
@@ -108,18 +108,18 @@ export async function saveStudentData(personalInfo: any, testResult: any): Promi
     const result = await response.json();
     
     if (!result.success) {
-      throw new Error(result.error || 'Ma\'lumotlarni saqlashda xatolik');
+      throw new Error(result.error || 'Ma\'lumotlarni saqlaşda xatolik');
     }
     
-    // ID ni yangilash
+    // ID ni yangilaş
     studentData.id = result.studentId;
     studentData.submittedAt = new Date().toISOString();
     
     console.log('Ma\'lumotlar muvaffaqiyatli saqlandi');
   } catch (error) {
-    console.error('Ma\'lumotlarni saqlashda xatolik:', error);
+    console.error('Ma\'lumotlarni saqlaşda xatolik:', error);
     
-    // Fallback: Browser da faylni yuklab olish
+    // Fallback: Browser da faylni yuklab oliş
     const dataBlob = new Blob([JSON.stringify(studentData, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(dataBlob);
     const link = document.createElement('a');
@@ -136,13 +136,13 @@ export async function saveStudentData(personalInfo: any, testResult: any): Promi
   return studentData;
 }
 
-// Ma'lumotlarni JSON fayl sifatida yuklab olish (admin uchun)
+// Ma'lumotlarni JSON fayl sifatida yuklab oliş (admin uçun)
 export async function downloadStudentsData(): Promise<void> {
   try {
     const students = await getStoredStudents();
     
     if (students.length === 0) {
-      alert('Hech qanday ma\'lumot topilmadi');
+      alert('Heç qanday ma\'lumot topilmadi');
       return;
     }
 
@@ -162,18 +162,18 @@ export async function downloadStudentsData(): Promise<void> {
     
     console.log('Ma\'lumotlar yuklab olindi');
   } catch (error) {
-    console.error('Yuklab olishda xatolik:', error);
-    alert('Yuklab olishda xatolik yuz berdi');
+    console.error('Yuklab olişda xatolik:', error);
+    alert('Yuklab olişda xatolik yuz berdi');
   }
 }
 
-// Bitta talabani o'chirish (admin uchun)
+// Bitta talabani öçiriş (admin uçun)
 export async function deleteStudentData(studentId: string): Promise<void> {
   try {
-    // CSRF token olish
+    // CSRF token oliş
     const csrfToken = await getCsrfToken();
     
-    // PHP API orqali o'chirish
+    // PHP API orqali öçiriş
     const response = await fetch('/delete-student.php', {
       method: 'POST',
       headers: {
@@ -190,12 +190,12 @@ export async function deleteStudentData(studentId: string): Promise<void> {
     const result = await response.json();
     
     if (!result.success) {
-      throw new Error(result.error || 'Talabani o\'chirishda xatolik');
+      throw new Error(result.error || 'Talabani öçirişda xatolik');
     }
     
-    console.log('Talaba ma\'lumotlari o\'chirildi');
+    console.log('Talaba ma\'lumotlari öçirildi');
   } catch (error) {
-    console.error('Talaba ma\'lumotlarini o\'chirishda xatolik:', error);
-    alert('Talabani o\'chirishda xatolik yuz berdi');
+    console.error('Talaba ma\'lumotlarini öçirişda xatolik:', error);
+    alert('Talabani öçirişda xatolik yuz berdi');
   }
 }

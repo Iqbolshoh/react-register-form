@@ -68,7 +68,7 @@ export default function AdminPage() {
       setIsAuthenticated(true);
       setError('');
     } else {
-      setError('Noto\'g\'ri login yoki parol. Iltimos, qaytadan urinib ko\'ring.');
+      setError('Notöğri login yoki parol. Iltimos, qaytadan urinib köring.');
       // Clear form on error
       setPassword('');
     }
@@ -95,7 +95,7 @@ export default function AdminPage() {
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-indigo-900 flex items-center justify-center">
         <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 text-center">
           <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-white text-lg">Tekshirilmoqda...</p>
+          <p className="text-white text-lg">Tekşirilmoqda...</p>
         </div>
       </div>
     );
@@ -114,7 +114,7 @@ export default function AdminPage() {
                 </div>
                 <div>
                   <h1 className="text-2xl font-bold text-white">Admin Panel</h1>
-                  <p className="text-purple-200 text-sm">Talabalar ma'lumotlari boshqaruvi</p>
+                  <p className="text-purple-200 text-sm">Talabalar ma'lumotlari boşqaruvi</p>
                 </div>
               </div>
               
@@ -129,7 +129,7 @@ export default function AdminPage() {
                   className="px-4 py-2 bg-white/20 hover:bg-white/30 text-white rounded-lg font-medium transition-all duration-300 flex items-center gap-2"
                 >
                   <Home className="w-4 h-4" />
-                  <span className="hidden sm:inline">Bosh sahifa</span>
+                  <span className="hidden sm:inline">Boş sahifa</span>
                 </button>
                 
                 <button
@@ -137,7 +137,7 @@ export default function AdminPage() {
                   className="px-4 py-2 bg-red-500/80 hover:bg-red-500 text-white rounded-lg font-medium transition-all duration-300 flex items-center gap-2"
                 >
                   <LogOut className="w-4 h-4" />
-                  <span className="hidden sm:inline">Chiqish</span>
+                  <span className="hidden sm:inline">Çiqiş</span>
                 </button>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function AdminPage() {
             className="px-6 py-3 bg-white/20 hover:bg-white/30 text-white rounded-xl font-medium transition-all duration-300 flex items-center gap-2 mx-auto backdrop-blur-sm border border-white/30 shadow-lg hover:shadow-xl"
           >
             <Home className="w-4 h-4" />
-            Bosh sahifaga qaytish
+            Boş sahifaga qaytiş
           </button>
         </div>
 
@@ -185,7 +185,7 @@ export default function AdminPage() {
               Admin Panel
             </h1>
             <p className="text-gray-600">
-              Xavfsiz kirish - faqat admin foydalanuvchilari uchun
+              Xavfsiz kiriş - faqat admin foydalanuvçilari uçun
             </p>
           </div>
 
@@ -205,7 +205,7 @@ export default function AdminPage() {
             <div className="space-y-2">
               <label className="block text-sm font-semibold text-gray-700 flex items-center gap-2">
                 <UserCheck className="w-4 h-4 text-indigo-600" />
-                Foydalanuvchi nomi
+                Foydalanuvçi nomi
               </label>
               <input
                 type="text"
@@ -259,12 +259,12 @@ export default function AdminPage() {
               {isLoading ? (
                 <>
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                  Tekshirilmoqda...
+                  Tekşirilmoqda...
                 </>
               ) : (
                 <>
                   <Shield className="w-5 h-5" />
-                  Xavfsiz kirish
+                  Xavfsiz kiriş
                 </>
               )}
             </button>
@@ -278,8 +278,8 @@ export default function AdminPage() {
                 <span className="text-sm font-semibold text-gray-700">Xavfsizlik eslatmasi</span>
               </div>
               <p className="text-xs text-gray-600">
-                Bu sahifa himoyalangan va faqat vakolatlangan admin foydalanuvchilari uchun mo'ljallangan.
-                Barcha harakatlar kuzatiladi va qayd etiladi.
+                Bu sahifa himoyalangan va faqat vakolatlangan admin foydalanuvçilari uçun möljallangan.
+                Barça harakatlar kuzatiladi va qayd etiladi.
               </p>
             </div>
           </div>
